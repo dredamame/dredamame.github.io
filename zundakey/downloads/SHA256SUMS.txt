@@ -1,0 +1,2 @@
+4e990f1b8fcfb0be181fa2245ac70c4c27ef934ea3146c7004d2c870f3179abc  ZundaKey-win64.zip
+005ebe0bd0ae939deaee2bcccf29ffa49071d65f0d901de2000e3dbaea25ff54  ZundaKey.exe
