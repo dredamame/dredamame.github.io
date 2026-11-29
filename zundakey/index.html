@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZundaKey v0.7.5 — User Guide & Documentation</title>
+  <title>ZundaKey v0.7.5 — User Guide &amp; Documentation</title>
+
+  <!-- Browser Tab Favicon -->
+  <link rel="icon" type="image/png" href="assets/zundakey.png" />
+  <link rel="shortcut icon" href="assets/zundakey.png" />
+
   <style>
     :root {
       --bg-main: #0b1120;
@@ -13,6 +18,7 @@
       --border-accent: rgba(16, 185, 129, 0.35);
       --fg-text: #f3f4f6;
       --fg-muted: #9ca3af;
+      --fg-subtle: #6b7280;
       --accent: #10b981;
       --accent-hover: #34d399;
       --accent-bg: rgba(16, 185, 129, 0.12);
@@ -20,20 +26,27 @@
       --warn-border: rgba(245, 158, 11, 0.4);
       --warn-fg: #fcd34d;
       --code-bg: #090e1a;
+      --radius-card: 14px;
+      --radius-sm: 8px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
       background-color: var(--bg-main);
       color: var(--fg-text);
-      line-height: 1.7;
-      padding-bottom: 4rem;
+      line-height: 1.72;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -46,71 +59,89 @@
     }
 
     .container {
-      max-width: 920px;
+      width: 100%;
+      max-width: 960px;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
 
-    /* Top Nav */
+    /* Top Navigation Bar */
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(11, 17, 32, 0.92);
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(8px);
+      z-index: 30;
+      backdrop-filter: blur(10px);
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      gap: 0.75rem;
+      min-height: 66px;
+      padding: 0.45rem 0;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
       font-weight: 700;
       font-size: 1.15rem;
       color: var(--fg-text);
+      flex-shrink: 0;
     }
 
-    .brand-badge {
-      background: var(--accent);
-      color: #022c22;
-      font-weight: 800;
-      font-size: 0.8rem;
-      padding: 0.2rem 0.45rem;
-      border-radius: 6px;
-      letter-spacing: 0.03em;
+    .brand:hover {
+      text-decoration: none;
     }
 
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-card);
+      display: block;
+    }
+
+    /* Right side order: 繁體中文 -> English -> Dr. Edamame */
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .lang-toggle {
       display: inline-flex;
+      align-items: center;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       padding: 3px;
+      gap: 2px;
     }
 
     .lang-btn {
       background: transparent;
       border: none;
       color: var(--fg-muted);
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 0.35rem 0.85rem;
+      padding: 0.32rem 0.75rem;
       border-radius: 6px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      color: var(--fg-text);
     }
 
     .lang-btn.active {
@@ -119,23 +150,48 @@
     }
 
     .portal-link {
-      font-size: 0.875rem;
-      color: var(--fg-muted);
-      padding: 0.35rem 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--fg-text);
+      background: var(--bg-card);
+      padding: 0.38rem 0.75rem;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     .portal-link:hover {
-      color: var(--fg-text);
+      color: var(--accent-hover);
       border-color: var(--accent);
       text-decoration: none;
     }
 
     /* Hero */
     .hero {
-      padding: 3rem 0 2rem;
+      padding: 2.75rem 0 1.85rem;
       border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-card);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
     }
 
     .version-pill {
@@ -143,42 +199,43 @@
       background: var(--accent-bg);
       color: var(--accent-hover);
       border: 1px solid var(--border-accent);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 0.25rem 0.75rem;
+      padding: 0.2rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.35rem;
     }
 
     .hero h1 {
-      font-size: 2.2rem;
+      font-size: clamp(1.75rem, 4vw, 2.3rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
+      line-height: 1.2;
     }
 
-    .hero p {
+    .hero-lead {
       color: var(--fg-muted);
-      font-size: 1.05rem;
-      max-width: 720px;
+      font-size: clamp(0.98rem, 1.8vw, 1.08rem);
+      max-width: 740px;
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-top: 1.45rem;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
     }
 
-    .btn-primary, .btn-secondary {
+    .btn-primary, .btn-secondary, .btn-ghost {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.45rem;
-      padding: 0.65rem 1.2rem;
+      padding: 0.65rem 1.15rem;
       border-radius: 9px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      text-decoration: none;
+      cursor: pointer;
       transition: all 0.15s ease;
     }
 
@@ -205,12 +262,54 @@
       text-decoration: none;
     }
 
+    .btn-ghost {
+      background: var(--bg-subcard);
+      color: var(--accent-hover);
+      border: 1px solid var(--border-accent);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      border-radius: 7px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent-bg);
+    }
+
+    .release-meta {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--fg-muted);
+    }
+
+    /* Quick Jump Bar */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.35rem;
+    }
+
+    .quick-nav a {
+      font-size: 0.84rem;
+      color: var(--fg-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .quick-nav a:hover {
+      color: var(--accent-hover);
+      border-color: var(--border-accent);
+      text-decoration: none;
+    }
+
     /* Feature Grid */
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1rem;
-      margin: 2rem 0;
+      margin: 1.85rem 0;
     }
 
     .feature-card {
@@ -228,25 +327,23 @@
 
     .feature-card p {
       color: var(--fg-muted);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
     /* Sections */
     .doc-section {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius-card);
       padding: 1.65rem;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.3rem;
+      scroll-margin-top: 84px;
     }
 
     .doc-section h2 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       color: var(--accent-hover);
       margin-bottom: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
     }
 
     .doc-section ul, .doc-section ol {
@@ -275,6 +372,60 @@
       box-shadow: inset 0 -1px 0 var(--border);
     }
 
+    /* Demo Expansion Preview */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+    }
+
+    .demo-box {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+    }
+
+    .demo-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--fg-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .demo-pre {
+      font-family: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+      font-size: 0.88rem;
+      color: var(--fg-text);
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    .hash-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+      margin-top: 0.55rem;
+    }
+
+    .hash-code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--accent-hover);
+      word-break: break-all;
+      font-size: 0.84rem;
+    }
+
     /* SmartScreen Notice Box */
     .callout-warn {
       margin-top: 1rem;
@@ -283,7 +434,7 @@
       border-radius: 10px;
       padding: 0.95rem 1.1rem;
       color: var(--fg-text);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
     .callout-warn strong.callout-title {
@@ -293,16 +444,24 @@
     }
 
     /* Shortcuts Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
     table {
       width: 100%;
+      min-width: 420px;
       border-collapse: collapse;
-      margin-top: 0.5rem;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
     th, td {
       text-align: left;
-      padding: 0.7rem 0.85rem;
+      padding: 0.7rem 0.9rem;
       border-bottom: 1px solid var(--border);
     }
 
@@ -316,19 +475,93 @@
       border-bottom: none;
     }
 
-    /* Footer */
-    footer {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
+    /* FAQ Details */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-subcard);
+      margin-bottom: 0.7rem;
+      overflow: hidden;
+    }
+
+    .faq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      padding: 0.8rem 1rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--fg-text);
+      list-style: none;
+    }
+
+    .faq-item summary:hover {
+      color: var(--accent-hover);
+    }
+
+    .faq-body {
+      padding: 0 1rem 0.9rem;
       color: var(--fg-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    /* Site Footer */
+    .site-footer {
+      margin-top: 2.75rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subcard);
+      padding: 1.75rem 0 2.25rem;
+      color: var(--fg-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .footer-top {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
+    .footer-brand {
+      font-weight: 700;
+      color: var(--fg-text);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--fg-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-hover);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      color: var(--fg-subtle);
+      font-size: 0.82rem;
+    }
+
+    /* Bilingual Visibility Rules */
     [data-lang="en"] {
       display: none;
     }
@@ -347,16 +580,53 @@
     }
 
     body.lang-en a.btn-primary[data-lang="en"],
-    body.lang-en a.btn-secondary[data-lang="en"] {
+    body.lang-en a.btn-secondary[data-lang="en"],
+    body.lang-en button.btn-ghost[data-lang="en"] {
       display: inline-flex;
     }
 
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 1.75rem;
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .demo-grid {
+        grid-template-columns: 1fr;
       }
       .doc-section {
         padding: 1.25rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 2rem 0 1.5rem;
+      }
+      .hero-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+      }
+      .cta-row .btn-primary,
+      .cta-row .btn-secondary {
+        width: 100%;
+      }
+      .nav-inner {
+        gap: 0.5rem;
+      }
+      .lang-btn {
+        padding: 0.3rem 0.58rem;
+        font-size: 0.8rem;
+      }
+      .portal-link {
+        padding: 0.32rem 0.58rem;
+        font-size: 0.8rem;
       }
     }
   </style>
@@ -364,47 +634,87 @@
 <body>
   <header>
     <div class="container nav-inner">
-      <div class="brand">
-        <span class="brand-badge">ZK</span>
+      <a class="brand" href="#top">
+        <img
+          class="brand-icon"
+          src="assets/zundakey.png"
+          alt="ZundaKey Icon"
+          onerror="this.style.display='none'"
+        />
         <span>ZundaKey</span>
-      </div>
+      </a>
+
+      <!-- Right order: 繁體中文 -> English -> Dr. Edamame -->
       <div class="nav-actions">
-        <a class="portal-link" href="https://dredamame.github.io/" target="_blank" rel="noopener">Dr. Edamame</a>
         <div class="lang-toggle" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn active" id="btn-zh" onclick="setLang('zh')">繁體中文</button>
           <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
         </div>
+        <a class="portal-link" href="https://dredamame.github.io/">Dr. Edamame</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
     <!-- Hero -->
     <section class="hero">
-      <span class="version-pill">v0.7.5 • Portable Windows Utility</span>
-      <h1>ZundaKey</h1>
-      <p data-lang="zh">
+      <div class="hero-top">
+        <img
+          class="hero-logo"
+          src="assets/zundakey.png"
+          alt="ZundaKey Logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <span class="version-pill">v0.7.5 • Microsoft Windows Portable</span>
+          <h1>ZundaKey</h1>
+        </div>
+      </div>
+
+      <p class="hero-lead" data-lang="zh">
         專為臨床病歷書寫與日常高頻文書情境設計的輕量級可攜式文字展開（Text Expander）工具。透過 Microsoft Windows 底層鍵盤鉤子與 <code>SendInput</code> API 直接模擬輸入，<strong>零剪貼簿干擾</strong>，穩定相容各類看診系統（EMR）與文書軟體。
       </p>
-      <p data-lang="en">
+      <p class="hero-lead" data-lang="en">
         Lightweight portable text-expansion utility built for clinical documentation and everyday workflows. Powered by Microsoft Windows low-level keyboard hooks and the native <code>SendInput</code> API, it expands keywords with <strong>zero clipboard interference</strong> across EMR systems and desktop editors.
       </p>
 
       <div class="cta-row">
         <a class="btn-primary" href="downloads/ZundaKey-win64.zip" download data-lang="zh">
-          下載 Windows 可攜版（.zip）
+          下載 Windows 可攜版（ZundaKey-win64.zip）
         </a>
         <a class="btn-primary" href="downloads/ZundaKey-win64.zip" download data-lang="en">
-          Download Windows Portable (.zip)
+          Download Windows Portable (ZundaKey-win64.zip)
         </a>
 
         <a class="btn-secondary" href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener" data-lang="zh">
-          檢視 SHA-256 校驗碼
+          檢視 SHA-256 校驗檔
         </a>
         <a class="btn-secondary" href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener" data-lang="en">
           View SHA-256 Checksum
         </a>
       </div>
+
+      <p class="release-meta" data-lang="zh">
+        版本：<code>v0.7.5</code> • 平台：Windows 64-bit 可攜版（免安裝） • 同站直接下載 <code>downloads/</code>
+      </p>
+      <p class="release-meta" data-lang="en">
+        Version: <code>v0.7.5</code> • Platform: Windows 64-bit Portable (No Installer) • Direct download via <code>downloads/</code>
+      </p>
+
+      <nav class="quick-nav" aria-label="Section Jump Links" data-lang="zh">
+        <a href="#setup-zh">1. 下載與可攜配置</a>
+        <a href="#quickstart-zh">2. 快速上手與範例</a>
+        <a href="#shortcuts-zh">3. 快捷鍵與管理</a>
+        <a href="#settings-zh">4. 主題、延遲與備份</a>
+        <a href="#faq-zh">5. 常見問題 FAQ</a>
+      </nav>
+      <nav class="quick-nav" aria-label="Section Jump Links" data-lang="en">
+        <a href="#setup-en">1. Setup &amp; Files</a>
+        <a href="#quickstart-en">2. Quick Start &amp; Examples</a>
+        <a href="#shortcuts-en">3. Shortcuts &amp; Combos</a>
+        <a href="#settings-en">4. Themes, Delay &amp; Backup</a>
+        <a href="#faq-en">5. FAQ</a>
+      </nav>
     </section>
 
     <!-- Highlights -->
@@ -416,7 +726,7 @@
         <p data-lang="en">Never overwrites your system clipboard, keeping copied data intact during rapid typing.</p>
       </div>
       <div class="feature-card">
-        <h3 data-lang="zh">免安裝單檔可攜</h3>
+        <h3 data-lang="zh">免安裝可攜帶走</h3>
         <h3 data-lang="en">Portable &amp; Self-Contained</h3>
         <p data-lang="zh">解壓縮後執行 <code>ZundaKey.exe</code>，搭配同目錄 <code>snippets.json</code>，隨身碟或換電腦直接帶著走。</p>
         <p data-lang="en">Extract and run <code>ZundaKey.exe</code> from any folder or USB drive with local <code>snippets.json</code> storage.</p>
@@ -437,35 +747,57 @@
 
     <!-- Traditional Chinese Guide -->
     <div data-lang="zh">
-      <section class="doc-section">
+      <section class="doc-section" id="setup-zh">
         <h2>1. 下載、安裝與可攜式配置</h2>
         <ul>
           <li><strong>解壓縮即開即用</strong>：下載 <a href="downloads/ZundaKey-win64.zip" download><code>ZundaKey-win64.zip</code></a> 並解壓縮至任意資料夾（或隨身碟）後，雙擊 <code>ZundaKey.exe</code> 即可啟動（若下載檔有封鎖標記，可先對檔案按右鍵 →「內容」勾選「解除封鎖」）。</li>
           <li><strong>片語設定檔（<code>snippets.json</code>）</strong>：程式啟動後會自動在同一個資料夾下讀取或建立 <code>snippets.json</code>，所有片語與偏好設定皆儲存在此檔中，備份或移機時只需連同資料夾複製即可。</li>
           <li><strong>錯誤紀錄（<code>error.log</code>）</strong>：若程式在啟動或輸入過程遇到異常，會自動在同一資料夾產生 <code>error.log</code> 方便排查；正常運作時不會產生此檔案。</li>
-          <li><strong>完整性校驗（SHA-256）</strong>：可開啟 <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener"><code>SHA256SUMS.txt</code></a> 檢視雜湊值，並於 PowerShell 執行 <code>Get-FileHash .\ZundaKey-win64.zip -Algorithm SHA256</code> 核對檔案完整性。</li>
+          <li><strong>完整性校驗（SHA-256）</strong>：可開啟 <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener"><code>SHA256SUMS.txt</code></a> 檢視雜湊值，或在 PowerShell 執行下方指令核對檔案完整性：</li>
         </ul>
+
+        <div class="hash-bar">
+          <code class="hash-code" id="cmd-hash-zh">Get-FileHash .\ZundaKey-win64.zip -Algorithm SHA256</code>
+          <button type="button" class="btn-ghost" onclick="copyText('cmd-hash-zh', this)">複製指令</button>
+        </div>
+
         <div class="callout-warn">
           <strong class="callout-title">首次執行安全性提示（Windows SmartScreen）</strong>
           首次執行若出現「<strong>Windows 已保護您的電腦</strong>」，請點選「<strong>其他資訊</strong>」→「<strong>仍要執行</strong>」即可正常啟動。若在固定工作資料夾長期使用，亦可將該資料夾加入「Windows 安全性 → 病毒與威脅防護 → 排除項目」。
         </div>
       </section>
 
-      <section class="doc-section">
-        <h2>2. 快速上手：觸發文字展開</h2>
+      <section class="doc-section" id="quickstart-zh">
+        <h2>2. 快速上手與展開示範</h2>
         <ol>
           <li>確認主視窗右下角狀態列顯示 <strong><code>Active</code></strong>（可透過上方選單列 <code>View</code> → <code>Enable Text Expansion</code> 隨時暫停或啟用）。</li>
           <li>切換至任何文字輸入框（例如看診系統病歷欄位、Word、記事本），直接輸入設定好的 <strong>Keyword</strong>（例如 <code>ddate</code> 或 <code>soap</code>）。</li>
           <li>系統會自動倒退刪除關鍵字並展開成對應的 <strong>Snippet</strong> 內容：
             <ul>
               <li><strong>單字邊界保護</strong>：關鍵字前方若緊接英數字（例如在單字 <code>update</code> 結尾輸入 <code>date</code>），不會誤觸發展開，避免打字干擾。</li>
-              <li><strong>動態日期變數</strong>：片語中若包含 <code>{today}</code>，展開時會自動替換為當天日期（格式為 <code>YYYYMMDD</code>，例如 <code>20261128</code>）。</li>
+              <li><strong>動態日期變數</strong>：片語中若包含 <code>{today}</code>，展開時會自動替換為當天日期（格式為 <code>YYYYMMDD</code>，例如 <code>20261129</code>）。</li>
             </ul>
           </li>
         </ol>
+
+        <div class="demo-grid">
+          <div class="demo-box">
+            <div class="demo-label">輸入 Keyword</div>
+            <div class="demo-pre">ddate
+soap</div>
+          </div>
+          <div class="demo-box">
+            <div class="demo-label">自動展開為 Snippet</div>
+            <div class="demo-pre">20261129
+S:
+O:
+A:
+P:</div>
+          </div>
+        </div>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="shortcuts-zh">
         <h2>3. 管理、編輯片語與快捷鍵</h2>
         <ul>
           <li><strong>編輯視窗操作</strong>：
@@ -476,40 +808,43 @@
           </li>
           <li><strong>即時搜尋篩選</strong>：在底部 <code>Filter:</code> 輸入框（或按 <kbd>Ctrl</kbd>+<kbd>F</kbd>）輸入關鍵字，可即時過濾 <code>Keyword</code> 或 <code>Snippet</code> 內容；點擊右側 <code>×</code> 可一鍵清除搜尋。</li>
         </ul>
-        <table>
-          <thead>
-            <tr>
-              <th>功能</th>
-              <th>快捷鍵 / 操作方式</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>新增片語（New）</td>
-              <td><kbd>Ctrl</kbd> + <kbd>N</kbd> 或點擊綠色 <code>New</code> 按鈕</td>
-            </tr>
-            <tr>
-              <td>編輯選取片語（Edit）</td>
-              <td><kbd>Ctrl</kbd> + <kbd>E</kbd>、雙擊該列或按 <kbd>Enter</kbd></td>
-            </tr>
-            <tr>
-              <td>刪除選取片語（Delete）</td>
-              <td><kbd>Ctrl</kbd> + <kbd>D</kbd> 或點擊紅色 <code>Delete</code> 按鈕</td>
-            </tr>
-            <tr>
-              <td>搜尋過濾片語（Filter）</td>
-              <td><kbd>Ctrl</kbd> + <kbd>F</kbd></td>
-            </tr>
-            <tr>
-              <td>儲存編輯視窗</td>
-              <td><kbd>Ctrl</kbd> + <kbd>Enter</kbd>（按 <kbd>Esc</kbd> 取消）</td>
-            </tr>
-          </tbody>
-        </table>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>功能</th>
+                <th>快捷鍵 / 操作方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>新增片語（New）</td>
+                <td><kbd>Ctrl</kbd> + <kbd>N</kbd> 或點擊綠色 <code>New</code> 按鈕</td>
+              </tr>
+              <tr>
+                <td>編輯選取片語（Edit）</td>
+                <td><kbd>Ctrl</kbd> + <kbd>E</kbd>、雙擊該列或按 <kbd>Enter</kbd></td>
+              </tr>
+              <tr>
+                <td>刪除選取片語（Delete）</td>
+                <td><kbd>Ctrl</kbd> + <kbd>D</kbd> 或點擊紅色 <code>Delete</code> 按鈕</td>
+              </tr>
+              <tr>
+                <td>搜尋過濾片語（Filter）</td>
+                <td><kbd>Ctrl</kbd> + <kbd>F</kbd></td>
+              </tr>
+              <tr>
+                <td>儲存編輯視窗</td>
+                <td><kbd>Ctrl</kbd> + <kbd>Enter</kbd>（按 <kbd>Esc</kbd> 取消）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
-      <section class="doc-section">
-        <h2>4. 外觀設定、EMR 相容性與備份</h2>
+      <section class="doc-section" id="settings-zh">
+        <h2>4. 主題、EMR 相容性與備份</h2>
         <ul>
           <li><strong>Theme（佈景主題）</strong>：於 <code>View</code> → <code>Theme</code> 可切換 <code>Dr. Edamame</code>（深色護眼預設）、<code>Clear Light</code> 或 <code>Clear Dark</code>。</li>
           <li><strong>Font Size（字體大小）</strong>：於 <code>View</code> → <code>Font Size</code> 提供 <code>Standard</code>、<code>Large (Default)</code>、<code>Extra Large</code> 三種字級，表頭、片語清單與編輯視窗會同步縮放。</li>
@@ -522,39 +857,83 @@
           </li>
         </ul>
       </section>
+
+      <section class="doc-section" id="faq-zh">
+        <h2>5. 常見問題 FAQ</h2>
+        <details class="faq-item">
+          <summary>為什麼不用剪貼簿？對正在複製貼上時有什麼好處？</summary>
+          <div class="faq-body">
+            傳統部分展開工具會暫存並覆蓋剪貼簿，容易把原本複製好的病歷或資料洗掉。ZundaKey 透過 Microsoft Windows <code>SendInput</code> 直接送出字元，不會動到剪貼簿內容。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>在看診系統或輸入框展開時漏字、跳字怎麼辦？</summary>
+          <div class="faq-body">
+            可到上方選單列點選 <code>View</code> → <code>Keystroke Delay</code>，將延遲從 <code>3 ms</code> 逐步調高至 <code>5 ms</code>、<code>10 ms</code> 或 <code>15 ms</code>，讓目標輸入框有更充裕的時間接收字元。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>換電腦或放進隨身碟使用，需要帶哪些檔案？</summary>
+          <div class="faq-body">
+            至少帶上 <code>ZundaKey.exe</code>；若已有自訂片語與設定，一併複製同目錄下的 <code>snippets.json</code> 即可完整帶走。
+          </div>
+        </details>
+      </section>
     </div>
 
     <!-- English Guide -->
     <div data-lang="en">
-      <section class="doc-section">
+      <section class="doc-section" id="setup-en">
         <h2>1. Download, Portable Setup &amp; Files</h2>
         <ul>
           <li><strong>Extract &amp; Run</strong>: Download <a href="downloads/ZundaKey-win64.zip" download><code>ZundaKey-win64.zip</code></a>, extract it to any folder or USB drive, and double-click <code>ZundaKey.exe</code> (if Windows marks the downloaded archive as blocked, right-click it &rarr; <strong>Properties</strong> &rarr; check <strong>Unblock</strong> first).</li>
           <li><strong>Configuration File (<code>snippets.json</code>)</strong>: On first launch, <code>ZundaKey.exe</code> reads or creates <code>snippets.json</code> in the same directory. All combos and preferences are stored locally in this file for effortless backup and migration.</li>
           <li><strong>Crash Diagnostics (<code>error.log</code>)</strong>: If an unexpected startup or runtime error occurs, details are logged to <code>error.log</code> in the same folder. Under normal operation, no log file is generated.</li>
-          <li><strong>Integrity Verification (SHA-256)</strong>: Open <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener"><code>SHA256SUMS.txt</code></a> and run <code>Get-FileHash .\ZundaKey-win64.zip -Algorithm SHA256</code> in PowerShell to verify the checksum.</li>
+          <li><strong>Integrity Verification (SHA-256)</strong>: Open <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener"><code>SHA256SUMS.txt</code></a> and run the PowerShell command below to verify the file checksum:</li>
         </ul>
+
+        <div class="hash-bar">
+          <code class="hash-code" id="cmd-hash-en">Get-FileHash .\ZundaKey-win64.zip -Algorithm SHA256</code>
+          <button type="button" class="btn-ghost" onclick="copyText('cmd-hash-en', this)">Copy Command</button>
+        </div>
+
         <div class="callout-warn">
           <strong class="callout-title">First-Run Security Notice (Windows SmartScreen)</strong>
           On first launch, if Microsoft Windows displays <strong>"Windows protected your PC"</strong>, click <strong>"More info"</strong> &rarr; <strong>"Run anyway"</strong> to start ZundaKey. For regular clinic or workstation use, you may also add the ZundaKey folder to Windows Security exclusion settings.
         </div>
       </section>
 
-      <section class="doc-section">
-        <h2>2. Quick Start: Text Expansion</h2>
+      <section class="doc-section" id="quickstart-en">
+        <h2>2. Quick Start &amp; Expansion Examples</h2>
         <ol>
           <li>Check the bottom-right status indicator to confirm it displays <strong><code>Active</code></strong> (toggle anytime via <code>View</code> &rarr; <code>Enable Text Expansion</code>).</li>
           <li>Click into any text input field (EMR chart, Notepad, browser) and type a defined <strong>Keyword</strong> (e.g., <code>ddate</code> or <code>soap</code>).</li>
           <li>ZundaKey automatically backspaces the keyword and types the expanded <strong>Snippet</strong>:
             <ul>
               <li><strong>Word-Boundary Protection</strong>: Keywords immediately preceded by alphanumeric characters (e.g., typing <code>date</code> at the end of <code>update</code>) will not trigger accidentally.</li>
-              <li><strong>Dynamic Date Placeholder</strong>: Any <code>{today}</code> tag inside a snippet expands to the current date in <code>YYYYMMDD</code> format (e.g., <code>20261128</code>).</li>
+              <li><strong>Dynamic Date Placeholder</strong>: Any <code>{today}</code> tag inside a snippet expands to the current date in <code>YYYYMMDD</code> format (e.g., <code>20261129</code>).</li>
             </ul>
           </li>
         </ol>
+
+        <div class="demo-grid">
+          <div class="demo-box">
+            <div class="demo-label">Typed Keyword</div>
+            <div class="demo-pre">ddate
+soap</div>
+          </div>
+          <div class="demo-box">
+            <div class="demo-label">Expanded Snippet</div>
+            <div class="demo-pre">20261129
+S:
+O:
+A:
+P:</div>
+          </div>
+        </div>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="shortcuts-en">
         <h2>3. Managing Combos &amp; Keyboard Shortcuts</h2>
         <ul>
           <li><strong>Combo Editor Modal</strong>:
@@ -565,40 +944,43 @@
           </li>
           <li><strong>Instant Filter</strong>: Type in the bottom <code>Filter:</code> box (or press <kbd>Ctrl</kbd>+<kbd>F</kbd>) to filter by keyword or snippet content. Click <code>×</code> to clear the filter.</li>
         </ul>
-        <table>
-          <thead>
-            <tr>
-              <th>Action</th>
-              <th>Shortcut / Trigger</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>New Combo</td>
-              <td><kbd>Ctrl</kbd> + <kbd>N</kbd> or click the green <code>New</code> button</td>
-            </tr>
-            <tr>
-              <td>Edit Selected Combo</td>
-              <td><kbd>Ctrl</kbd> + <kbd>E</kbd>, double-click a row, or press <kbd>Enter</kbd></td>
-            </tr>
-            <tr>
-              <td>Delete Selected Combo</td>
-              <td><kbd>Ctrl</kbd> + <kbd>D</kbd> or click the red <code>Delete</code> button</td>
-            </tr>
-            <tr>
-              <td>Filter Combos</td>
-              <td><kbd>Ctrl</kbd> + <kbd>F</kbd></td>
-            </tr>
-            <tr>
-              <td>Save / Cancel Editor</td>
-              <td><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to save (<kbd>Esc</kbd> to cancel)</td>
-            </tr>
-          </tbody>
-        </table>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Shortcut / Trigger</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>New Combo</td>
+                <td><kbd>Ctrl</kbd> + <kbd>N</kbd> or click the green <code>New</code> button</td>
+              </tr>
+              <tr>
+                <td>Edit Selected Combo</td>
+                <td><kbd>Ctrl</kbd> + <kbd>E</kbd>, double-click a row, or press <kbd>Enter</kbd></td>
+              </tr>
+              <tr>
+                <td>Delete Selected Combo</td>
+                <td><kbd>Ctrl</kbd> + <kbd>D</kbd> or click the red <code>Delete</code> button</td>
+              </tr>
+              <tr>
+                <td>Filter Combos</td>
+                <td><kbd>Ctrl</kbd> + <kbd>F</kbd></td>
+              </tr>
+              <tr>
+                <td>Save / Cancel Editor</td>
+                <td><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to save (<kbd>Esc</kbd> to cancel)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
-      <section class="doc-section">
-        <h2>4. Appearance, Legacy EMR Tuning &amp; Backup</h2>
+      <section class="doc-section" id="settings-en">
+        <h2>4. Themes, Legacy EMR Tuning &amp; Backup</h2>
         <ul>
           <li><strong>Theme</strong>: Switch between <code>Dr. Edamame</code> (default dark theme), <code>Clear Light</code>, and <code>Clear Dark</code> under <code>View</code> &rarr; <code>Theme</code>.</li>
           <li><strong>Font Size</strong>: Choose <code>Standard</code>, <code>Large (Default)</code>, or <code>Extra Large</code> under <code>View</code> &rarr; <code>Font Size</code>—table headers, rows, and editor fields scale together automatically.</li>
@@ -611,22 +993,108 @@
           </li>
         </ul>
       </section>
-    </div>
 
-    <footer>
-      <span>ZundaKey v0.7.5 &bull; Author: Dr. Edamame</span>
-      <span><a href="https://dredamame.github.io/" target="_blank" rel="noopener">https://dredamame.github.io/</a></span>
-    </footer>
+      <section class="doc-section" id="faq-en">
+        <h2>5. Frequently Asked Questions</h2>
+        <details class="faq-item">
+          <summary>Why avoid the clipboard, and how does that help during copy-paste?</summary>
+          <div class="faq-body">
+            Some expanders overwrite clipboard contents while typing, clobbering copied text. ZundaKey sends characters directly via Microsoft Windows <code>SendInput</code> without touching your clipboard.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What if characters are skipped or out of order in a legacy EMR?</summary>
+          <div class="faq-body">
+            Open <code>View</code> &rarr; <code>Keystroke Delay</code> and increase the delay from <code>3 ms</code> to <code>5 ms</code>, <code>10 ms</code>, or <code>15 ms</code> so slower input controls receive every keystroke cleanly.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Which files should I copy to another PC or USB drive?</summary>
+          <div class="faq-body">
+            Copy <code>ZundaKey.exe</code> along with <code>snippets.json</code> in the same directory to keep all custom snippets and settings intact.
+          </div>
+        </details>
+      </section>
+    </div>
   </main>
 
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">ZundaKey v0.7.5 • Dr. Edamame</span>
+        <div class="footer-links">
+          <a href="https://dredamame.github.io/">Home</a>
+          <a href="https://dredamame.github.io/s2sg/">S2S Generator</a>
+          <a href="downloads/ZundaKey-win64.zip" download>Download ZIP</a>
+          <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Zero-clipboard-interference text expansion for Microsoft Windows.</span>
+        <span>https://dredamame.github.io/zundakey/</span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    function setLang(lang) {
+    const LANG_STORAGE_KEY = 'zundakey_guide_lang';
+
+    function setLang(lang, persist = true) {
       const isEn = lang === 'en';
       document.body.classList.toggle('lang-en', isEn);
       document.documentElement.lang = isEn ? 'en' : 'zh-Hant';
       document.getElementById('btn-zh').classList.toggle('active', !isEn);
       document.getElementById('btn-en').classList.toggle('active', isEn);
+      if (persist) {
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, isEn ? 'en' : 'zh');
+        } catch (e) {}
+      }
     }
+
+    function copyText(elementId, btnEl) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.textContent.trim();
+      const origLabel = btnEl.textContent;
+      const doneLabel = document.body.classList.contains('lang-en') ? 'Copied' : '已複製';
+
+      const markCopied = () => {
+        btnEl.textContent = doneLabel;
+        setTimeout(() => {
+          btnEl.textContent = origLabel;
+        }, 1500);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+      } else {
+        fallbackCopy(text, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        onDone();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    (function initLang() {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === 'en' || saved === 'zh') {
+          setLang(saved, false);
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
