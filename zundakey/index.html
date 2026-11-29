@@ -177,21 +177,7 @@
     }
 
     .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 1.1rem;
       margin-bottom: 0.9rem;
-    }
-
-    .hero-logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      object-fit: cover;
-      border: 1px solid var(--border-accent);
-      background: var(--bg-card);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      flex-shrink: 0;
     }
 
     .version-pill {
@@ -203,7 +189,7 @@
       font-weight: 600;
       padding: 0.2rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.45rem;
     }
 
     .hero h1 {
@@ -216,7 +202,7 @@
     .hero-lead {
       color: var(--fg-muted);
       font-size: clamp(0.98rem, 1.8vw, 1.08rem);
-      max-width: 740px;
+      width: 100%;
     }
 
     .cta-row {
@@ -536,6 +522,10 @@
       color: var(--fg-text);
     }
 
+    .footer-brand a {
+      color: var(--accent-hover);
+    }
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
@@ -608,11 +598,6 @@
       .hero {
         padding: 2rem 0 1.5rem;
       }
-      .hero-logo {
-        width: 52px;
-        height: 52px;
-        border-radius: 13px;
-      }
       .cta-row .btn-primary,
       .cta-row .btn-secondary {
         width: 100%;
@@ -650,7 +635,7 @@
           <button type="button" class="lang-btn active" id="btn-zh" onclick="setLang('zh')">繁體中文</button>
           <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
         </div>
-        <a class="portal-link" href="https://dredamame.github.io/">Dr. Edamame</a>
+        <a class="portal-link" href="https://dredamame.github.io/" target="_blank" rel="noopener noreferrer">Dr. Edamame</a>
       </div>
     </div>
   </header>
@@ -659,16 +644,8 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-top">
-        <img
-          class="hero-logo"
-          src="assets/zundakey.png"
-          alt="ZundaKey Logo"
-          onerror="this.style.display='none'"
-        />
-        <div>
-          <span class="version-pill">v0.7.5 • Microsoft Windows Portable</span>
-          <h1>ZundaKey</h1>
-        </div>
+        <span class="version-pill">v0.7.5 • Microsoft Windows Portable</span>
+        <h1>ZundaKey</h1>
       </div>
 
       <p class="hero-lead" data-lang="zh">
@@ -1021,10 +998,9 @@ P:</div>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-top">
-        <span class="footer-brand">ZundaKey v0.7.5 • Dr. Edamame</span>
+        <span class="footer-brand">ZundaKey v0.7.5 &copy; 2026 <a href="https://dredamame.github.io/" target="_blank" rel="noopener noreferrer">Dr. Edamame</a>. All rights reserved.</span>
         <div class="footer-links">
           <a href="https://dredamame.github.io/">Home</a>
-          <a href="https://dredamame.github.io/s2sg/">S2S Generator</a>
           <a href="downloads/ZundaKey-win64.zip" download>Download ZIP</a>
           <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
         </div>
