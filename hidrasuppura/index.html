@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidradenitis Suppurativa - 化膿性汗腺炎臨床醫師診療決策與用藥指引</title>
+    <!-- Inline SVG Favicon (Pure Circular HS Monogram) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'><circle cx='20' cy='20' r='18.5' fill='%230F2027' stroke='url(%23emeraldGrad)' stroke-width='2'/><path d='M10.5 13V27M18.5 13V27M10.5 20H18.5' stroke='url(%23emeraldGrad)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/><path d='M29.2 15.5C29.2 13.5 27.6 12.8 25.5 12.8C23.4 12.8 21.8 13.8 21.8 15.7C21.8 17.7 23.3 18.7 25.6 19.5C28.0 20.3 29.5 21.3 29.5 23.7C29.5 26.0 27.7 27.2 25.3 27.2C23.1 27.2 21.6 26.1 21.5 24.3' stroke='url(%23emeraldGrad)' stroke-width='2.5' stroke-linecap='round'/><defs><linearGradient id='emeraldGrad' x1='4' y1='4' x2='36' y2='36' gradientUnits='userSpaceOnUse'><stop stop-color='%236EE7B7'/><stop offset='0.5' stop-color='%2310B981'/><stop offset='1' stop-color='%23047857'/></linearGradient></defs></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- 頂部醫療導覽列 -->
+    <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('overview')">
+                <!-- Pure Circular SVG Monogram -->
+                <svg class="w-10 h-10 shrink-0 drop-shadow-[0_0_8px_rgba(16,185,129,0.22)]" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18.5" fill="#0F2027" stroke="url(#emeraldGrad)" stroke-width="2"/>
+                    <path d="M10.5 13V27M18.5 13V27M10.5 20H18.5" stroke="url(#emeraldGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M29.2 15.5C29.2 13.5 27.6 12.8 25.5 12.8C23.4 12.8 21.8 13.8 21.8 15.7C21.8 17.7 23.3 18.7 25.6 19.5C28.0 20.3 29.5 21.3 29.5 23.7C29.5 26.0 27.7 27.2 25.3 27.2C23.1 27.2 21.6 26.1 21.5 24.3" stroke="url(#emeraldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="emeraldGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6EE7B7"/>
+                            <stop offset="0.5" stop-color="#10B981"/>
+                            <stop offset="1" stop-color="#047857"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div>
+                    <span class="font-bold text-base tracking-wide text-white">Hidradenitis Suppurativa</span>
+                    <p class="text-[11px] text-slate-400">依據臺灣皮膚科醫學會臨床診療共識建議</p>
+                </div>
+            </div>
+            
+            <!-- 桌面版導覽 -->
+            <nav class="hidden lg:flex items-center space-x-1">
+                <button onclick="switchTab('overview')" id="btn-overview" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors text-emerald-400 bg-emerald-950/50 border border-emerald-800/50">流行病學與診斷</button>
+                <button onclick="switchTab('staging')" id="btn-staging" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-slate-900">分期與動態評分</button>
+                <button onclick="switchTab('drugs')" id="btn-drugs" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-slate-900">完整藥物與劑量</button>
+                <button onclick="switchTab('surgery')" id="btn-surgery" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-slate-900">手術與光電處置</button>
+            </nav>
+
+            <!-- 手機版選單按鈕 -->
+            <div class="lg:hidden flex items-center">
+                <button onclick="toggleMobileMenu()" aria-label="開啟導覽選單" class="text-slate-300 hover:text-white p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版選單（同步支援當前分頁高亮） -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="switchTab('overview'); toggleMobileMenu();" id="mobile-btn-overview" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-emerald-400 bg-emerald-950/50 border border-emerald-800/50">流行病學與診斷</button>
+            <button onclick="switchTab('staging'); toggleMobileMenu();" id="mobile-btn-staging" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800">分期與動態評分</button>
+            <button onclick="switchTab('drugs'); toggleMobileMenu();" id="mobile-btn-drugs" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800">完整藥物與劑量</button>
+            <button onclick="switchTab('surgery'); toggleMobileMenu();" id="mobile-btn-surgery" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800">手術與光電處置</button>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full space-y-8">
+
+        <!-- 1. 流行病學與診斷標準 -->
+        <section id="tab-overview" class="tab-content space-y-6">
+            <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-900 border border-emerald-800/40 p-5 sm:p-6 md:p-8 rounded-2xl shadow-xl">
+                <h1 class="text-xl sm:text-2xl md:text-3xl font-black text-white mb-3">化膿性汗腺炎 Hidradenitis Suppurativa</h1>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                    化膿性汗腺炎（亦稱反常性痤瘡）好發於大汗腺分布的皮膚皺褶摩擦處，屬於慢性復發性毛囊發炎疾患。由於毛囊阻塞與破裂，患者易於患部反覆出現疼痛性發炎結節與膿瘍；隨病程演變，深部發炎可形成向外排膿的皮下通道，並因組織反覆破壞與癒合留下疤痕，進而影響活動能力。若病灶位於生殖器或肛周且未接受治療，可能併發尿道或肛門瘻管。（參考文獻：臺灣皮膚科醫學會<a href="https://www.derma.org.tw/clinical/index.php?t=39" target="_blank" rel="noopener noreferrer" class="text-emerald-400 no-underline hover:text-emerald-300 transition-colors">化膿性汗腺炎臨床診療共識建議手冊</a>）
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 流行病學比較 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-chart-pie text-emerald-400 mr-2"></i> 流行病學</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li>• <strong class="text-white">台灣盛行率</strong>：15 歲以上為 0.186%，發病年齡多介於 15 至 24 歲之間。</li>
+                        <li>• <strong class="text-white">性別差異</strong>：台灣男女比例 <strong class="text-emerald-400">2.2:1</strong>，或與台灣男性高吸菸率有關。</li>
+                        <li>• <strong class="text-white">風險因子</strong>：肥胖與吸菸。減重和飲食調整（減少攝取糖、乳製品和精緻澱粉）有機會降低嚴重度。</li>
+                        <li>• <strong class="text-white">常見共病</strong>：心血管疾病（高血壓、冠狀動脈疾病）、新陳代謝疾病（代謝症候群、糖尿病、血脂異常、甲狀腺疾病）、發炎性疾病（脊椎關節炎、風濕性關節炎、發炎性腸道疾病）、皮膚疾病（痤瘡、藏毛竇、乾癬）和精神疾病（思覺失調、憂鬱症、焦慮症、自殺與藥物濫用）。</li>
+                    </ul>
+                </div>
+
+                <!-- 臨床診斷 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-list-check text-emerald-400 mr-2"></i> 臨床診斷</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li>• <strong class="text-white">典型部位</strong>：腋下、腹股溝、會陰生殖器、臀部、乳房間和乳下等部位。</li>
+                        <li>• <strong class="text-white">發作頻率</strong>：慢性且反覆發作（六個月內復發 <strong class="text-emerald-400">≥ 2 次</strong>）。</li>
+                        <li>• <strong class="text-white">典型病灶</strong>：發炎性結節（直徑 > 1 cm 之深部隆起、紅腫觸痛、圓形浸潤病灶）、膿瘍（直徑 > 1 cm、具波動感且充滿膿液之疼痛腫塊，周圍常伴紅斑）、竇道／通道（皮下深部相通之管狀構造，內含膿液或上皮組織；若為引流型，按壓時可見膿液自表皮開口滲出）及疤痕。</li>
+                        <li>• <strong class="text-white">鑑別診斷</strong>：癤、癰、表皮囊腫、克隆氏症皮膚侵犯與痤瘡。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 分期與動態評分工具 -->
+        <section id="tab-staging" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-xl sm:text-2xl font-black text-white flex items-center">
+                    <i class="fa-solid fa-layer-group text-emerald-400 mr-3"></i> 疾病分期與動態量化評估工具
+                </h2>
+                <p class="text-slate-400 text-sm mt-1">結合 Hurley 初始分期系統、IHS4 嚴重度動態計算機與 HiSCR 治療反應評估工具。</p>
+            </div>
+
+            <!-- Hurley 分期 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+                <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-855 border-b border-slate-800 flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-white text-xs sm:text-sm uppercase tracking-wider">Hurley 疾病分期系統（初始評估與治療選擇）</h3>
+                    <span class="md:hidden text-[11px] text-emerald-400/90 whitespace-nowrap"><i class="fa-solid fa-arrows-left-right mr-1"></i>左右滑動</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[640px] text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-950/50 text-slate-400 text-xs uppercase border-b border-slate-800">
+                                <th class="px-4 sm:px-6 py-3 whitespace-nowrap">分期</th>
+                                <th class="px-4 sm:px-6 py-3 whitespace-nowrap">嚴重度</th>
+                                <th class="px-4 sm:px-6 py-3">臨床特徵</th>
+                                <th class="px-4 sm:px-6 py-3">對應核心治療方向</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-300">
+                            <tr>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4 font-bold text-emerald-400 whitespace-nowrap">第 I 期</td>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4 font-medium text-white whitespace-nowrap">輕度</td>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4">單一或多發性結節與膿瘍，<strong class="text-emerald-300">無</strong>竇道或疤痕形成。</td>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4 text-xs text-emerald-300">生活型態調整、局部治療或一線口服抗生素（如四環黴素類）</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4 font-bold text-emerald-400 whitespace-nowrap">第 II 期</td>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4 font-medium text-white whitespace-nowrap">中度</td>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4">單一或多發性、彼此分開之反覆發作結節與膿瘍，<strong class="text-emerald-300">伴隨竇道及／或疤痕</strong>。</td>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4 text-xs text-amber-300">聯合口服抗生素、進階全身性治療、局部除頂術 (Deroofing) 或雷射處置</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4 font-bold text-emerald-400 whitespace-nowrap">第 III 期</td>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4 font-medium text-white whitespace-nowrap">重度</td>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4">多處結節與膿瘍相互融合，<strong class="text-emerald-300">伴隨廣泛竇道與大面積疤痕</strong>。</td>
+                                <td class="px-4 sm:px-6 py-3.5 sm:py-4 text-xs text-red-300">生物製劑治療（如 Adalimumab、Secukinumab）並合併全面性外科切除評估</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 互動式 IHS4 計算機 -->
+            <div class="bg-gradient-to-br from-slate-900 to-emerald-950/30 border border-emerald-800/50 rounded-2xl p-5 sm:p-6 md:p-8 space-y-6 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <h3 class="text-base sm:text-lg font-bold text-white flex items-start sm:items-center">
+                            <i class="fa-solid fa-calculator text-emerald-400 mr-2 mt-1 sm:mt-0 shrink-0"></i>
+                            <span>國際化膿性汗腺炎嚴重度評分系統（International HS Severity Score System, IHS4）</span>
+                        </h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">動態追蹤疾病活動度與治療反應、客觀分級嚴重度並輔助擬定治療策略、兼顧門診效率與臨床試驗的一致性。</p>
+                        <p class="text-emerald-400/90 text-xs font-mono">計分公式：(結節數 × 1) + (膿瘍數 × 2) + (引流通道數 × 4)</p>
+                    </div>
+                    <button type="button" onclick="resetProIHS4()" class="self-start sm:self-auto shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left text-[11px]"></i> 重設
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="space-y-1.5 sm:space-y-2">
+                        <label for="pro-nodules" class="block text-xs font-semibold text-slate-300 uppercase">發炎結節 (Nodules) [權重 ×1]</label>
+                        <input type="number" id="pro-nodules" value="0" min="0" inputmode="numeric" pattern="[0-9]*" oninput="calculateProIHS4()" class="w-full min-h-[44px] bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500 font-mono">
+                    </div>
+                    <div class="space-y-1.5 sm:space-y-2">
+                        <label for="pro-abscesses" class="block text-xs font-semibold text-slate-300 uppercase">膿瘍 (Abscesses) [權重 ×2]</label>
+                        <input type="number" id="pro-abscesses" value="0" min="0" inputmode="numeric" pattern="[0-9]*" oninput="calculateProIHS4()" class="w-full min-h-[44px] bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500 font-mono">
+                    </div>
+                    <div class="space-y-1.5 sm:space-y-2">
+                        <label for="pro-tunnels" class="block text-xs font-semibold text-slate-300 uppercase">引流通道/瘻管 (Tunnels) [權重 ×4]</label>
+                        <input type="number" id="pro-tunnels" value="0" min="0" inputmode="numeric" pattern="[0-9]*" oninput="calculateProIHS4()" class="w-full min-h-[44px] bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500 font-mono">
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                    <div>
+                        <div class="text-[11px] text-slate-400 uppercase tracking-wider">IHS4 計算總分</div>
+                        <div id="pro-ihs4-score" class="text-3xl font-black text-emerald-400 font-mono mt-1">0 分</div>
+                    </div>
+                    <div class="md:text-right">
+                        <div class="text-[11px] text-slate-400 uppercase tracking-wider">臨床嚴重度分級</div>
+                        <div id="pro-ihs4-severity" class="text-sm sm:text-base font-bold text-white mt-1.5 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 block md:inline-block text-center">輕微 (≤3分)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互動式 HiSCR 計算機 -->
+            <div class="bg-gradient-to-br from-slate-900 to-emerald-950/30 border border-emerald-800/50 rounded-2xl p-5 sm:p-6 md:p-8 space-y-6 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <h3 class="text-base sm:text-lg font-bold text-white flex items-start sm:items-center">
+                            <i class="fa-solid fa-chart-line text-emerald-400 mr-2 mt-1 sm:mt-0 shrink-0"></i>
+                            <span>化膿性汗腺炎臨床治療反應（Hidradenitis Suppurativa Clinical Response, HiSCR）</span>
+                        </h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">評估患者接受治療後的客觀臨床改善程度，常見於中重度化膿性汗腺炎的療效追蹤與臨床試驗／生物製劑評估。</p>
+                        <p class="text-slate-400 text-xs">達成標準（須同時滿足三項）：① 總膿瘍與發炎結節數 (AN count) 較基線減少 ≥ 50%；② 膿瘍數無增加；③ 引流瘻管數無增加（基線 AN count 建議 ≥ 3）。</p>
+                    </div>
+                    <button type="button" onclick="resetHiSCR()" class="self-start sm:self-auto shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left text-[11px]"></i> 重設
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                    <!-- 基線 (Baseline) -->
+                    <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4 sm:p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">治療前基線 (Baseline)</span>
+                            <span id="hiscr-base-an" class="text-xs font-mono text-slate-400">AN 總數：0</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                            <div class="space-y-1.5">
+                                <label for="hiscr-base-n" class="block text-[11px] font-semibold text-slate-300 whitespace-nowrap">結節 (N)</label>
+                                <input type="number" id="hiscr-base-n" value="0" min="0" inputmode="numeric" pattern="[0-9]*" oninput="calculateHiSCR()" class="w-full min-h-[44px] bg-slate-900 border border-slate-800 rounded-lg px-2.5 sm:px-3 py-2 text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500 font-mono">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="hiscr-base-a" class="block text-[11px] font-semibold text-slate-300 whitespace-nowrap">膿瘍 (A)</label>
+                                <input type="number" id="hiscr-base-a" value="0" min="0" inputmode="numeric" pattern="[0-9]*" oninput="calculateHiSCR()" class="w-full min-h-[44px] bg-slate-900 border border-slate-800 rounded-lg px-2.5 sm:px-3 py-2 text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500 font-mono">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="hiscr-base-f" class="block text-[11px] font-semibold text-slate-300 whitespace-nowrap">瘻管 (F)</label>
+                                <input type="number" id="hiscr-base-f" value="0" min="0" inputmode="numeric" pattern="[0-9]*" oninput="calculateHiSCR()" class="w-full min-h-[44px] bg-slate-900 border border-slate-800 rounded-lg px-2.5 sm:px-3 py-2 text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500 font-mono">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 追蹤評估 (Follow-up) -->
+                    <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4 sm:p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">治療後追蹤 (Follow-up)</span>
+                            <span id="hiscr-curr-an" class="text-xs font-mono text-slate-400">AN 總數：0</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                            <div class="space-y-1.5">
+                                <label for="hiscr-curr-n" class="block text-[11px] font-semibold text-slate-300 whitespace-nowrap">結節 (N)</label>
+                                <input type="number" id="hiscr-curr-n" value="0" min="0" inputmode="numeric" pattern="[0-9]*" oninput="calculateHiSCR()" class="w-full min-h-[44px] bg-slate-900 border border-slate-800 rounded-lg px-2.5 sm:px-3 py-2 text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500 font-mono">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="hiscr-curr-a" class="block text-[11px] font-semibold text-slate-300 whitespace-nowrap">膿瘍 (A)</label>
+                                <input type="number" id="hiscr-curr-a" value="0" min="0" inputmode="numeric" pattern="[0-9]*" oninput="calculateHiSCR()" class="w-full min-h-[44px] bg-slate-900 border border-slate-800 rounded-lg px-2.5 sm:px-3 py-2 text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500 font-mono">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="hiscr-curr-f" class="block text-[11px] font-semibold text-slate-300 whitespace-nowrap">瘻管 (F)</label>
+                                <input type="number" id="hiscr-curr-f" value="0" min="0" inputmode="numeric" pattern="[0-9]*" oninput="calculateHiSCR()" class="w-full min-h-[44px] bg-slate-900 border border-slate-800 rounded-lg px-2.5 sm:px-3 py-2 text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500 font-mono">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 評估結果面板 -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wider">AN 總數變化率 (Abscess + Nodule)</div>
+                            <div id="hiscr-an-change" class="text-xl sm:text-2xl font-black text-slate-300 font-mono mt-1">請輸入基線病灶數</div>
+                        </div>
+                        <div class="md:text-right">
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wider">HiSCR 臨床反應判定</div>
+                            <div id="hiscr-status-badge" class="text-sm font-bold text-slate-300 mt-1.5 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 block md:inline-block text-center">等待輸入數值</div>
+                        </div>
+                    </div>
+
+                    <!-- 三項檢核細目 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-3 border-t border-slate-800/80 text-xs">
+                        <div id="hiscr-cond-1" class="px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 flex items-center justify-between">
+                            <span>① AN 減少 ≥ 50%</span>
+                            <span class="font-mono">—</span>
+                        </div>
+                        <div id="hiscr-cond-2" class="px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 flex items-center justify-between">
+                            <span>② 膿瘍數無增加</span>
+                            <span class="font-mono">—</span>
+                        </div>
+                        <div id="hiscr-cond-3" class="px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 flex items-center justify-between">
+                            <span>③ 引流瘻管無增加</span>
+                            <span class="font-mono">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 完整藥物與劑量頻次對照 -->
+        <section id="tab-drugs" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-xl sm:text-2xl font-black text-white flex items-center">
+                    <i class="fa-solid fa-prescription-bottle-medical text-emerald-400 mr-3"></i> 實證藥物治療：完整劑量、頻次與臨床注意事項
+                </h2>
+                <p class="text-slate-400 text-sm mt-1">收錄共識手冊附表與各章節之完整藥物處方指引、療程及實證等級。</p>
+            </div>
+
+            <!-- 手機／平板橫向滑動提示條 -->
+            <div class="lg:hidden flex items-center justify-between bg-emerald-950/40 border border-emerald-800/50 rounded-xl px-4 py-2.5 text-xs text-emerald-300">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-hand-pointer"></i> 藥名欄已固定，可左右滑動檢視完整劑量與警語</span>
+                <span class="font-mono text-emerald-400">← →</span>
+            </div>
+
+            <!-- 完整藥物表格 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[880px] text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-950 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
+                                <th class="px-3.5 sm:px-6 py-3.5 whitespace-nowrap">藥物類別</th>
+                                <th class="sticky left-0 z-20 bg-slate-950 px-3.5 sm:px-6 py-3.5 whitespace-nowrap shadow-[4px_0_8px_-4px_rgba(0,0,0,0.6)]">藥物名稱</th>
+                                <th class="px-3.5 sm:px-6 py-3.5">建議給藥途徑與劑量頻次</th>
+                                <th class="px-3.5 sm:px-6 py-3.5 whitespace-nowrap text-center">證據等級</th>
+                                <th class="px-3.5 sm:px-6 py-3.5">臨床注意事項與警語</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-300">
+                            <!-- 局部抗生素 -->
+                            <tr>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-bold text-white whitespace-nowrap">局部抗生素</td>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Clindamycin 1%</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">Topical BID</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono">2</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed">適用表面膿疱為主之輕中度患者；長期使用易產生金黃色葡萄球菌抗藥性，可搭配抗菌洗劑 chlorhexidine 維持治療。</td>
+                            </tr>
+                            <!-- 全身性抗生素 -->
+                            <tr class="border-t-2 border-slate-700/80">
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-bold text-white whitespace-nowrap" rowspan="3">全身性抗生素</td>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Tetracycline</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">500 mg PO BID</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono" rowspan="3">2</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed" rowspan="3">適用輕中度患者第一線治療，兼具抗菌與抗發炎作用。避免長期使用引起之可能抗藥性，建議 3 - 4 個月內為宜。</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Doxycycline</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">100 mg PO QD ~ BID</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Minocycline</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">100 mg PO QD ~ BID</td>
+                            </tr>
+                            <!-- 聯合抗生素 -->
+                            <tr class="border-t-2 border-slate-700/80">
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-bold text-white whitespace-nowrap">聯合抗生素</td>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Clindamycin + Rifampicin</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">clindamycin (150 mg PO QID or 300 mg PO BID) + rifampicin (300 mg PO BID or 600 mg PO QD)</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono">3</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed">適用中重度患者第一線治療或輕中度患者第二線治療，可耐受療程為 10 - 12 週。Rifampicin 為強效藥物代謝誘導劑，注意藥物交互作用以及初期腹瀉、腸胃不適之副作用。</td>
+                            </tr>
+                            <!-- 靜脈抗生素 -->
+                            <tr class="border-t-2 border-slate-700/80">
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-bold text-white whitespace-nowrap">注射抗生素</td>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Ertapenem</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">1 g/d IV</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono">4</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed">可做為挽救治療或術前過渡治療使用。根據臨床醫師決策、病灶細菌培養與藥物敏感測試結果，可使用其他抗生素（如 rifampicin、moxifloxacin、metronidazole）。</td>
+                            </tr>
+                            <!-- A酸 -->
+                            <tr class="border-t-2 border-slate-700/80">
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-bold text-white whitespace-nowrap" rowspan="2">全身性 A 酸</td>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Isotretinoin</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">0.5 - 1.0 mg/kg/d PO</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono" rowspan="2">4</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed" rowspan="2">中重度患者的替代治療選項，<strong class="text-red-400">嚴禁同時使用 tetracyclines</strong>（原因：增加假性腦瘤風險）。另外，育齡婦女應避免使用（原因：致畸胎風險）；若使用，必須嚴格避孕至藥物濃度完全代謝。</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Acitretin</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">0.5 - 0.9 mg/kg/d PO</td>
+                            </tr>
+                            <!-- 荷爾蒙治療 -->
+                            <tr class="border-t-2 border-slate-700/80">
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-bold text-white whitespace-nowrap" rowspan="2">荷爾蒙治療</td>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Ethinyl estradiol (EE) / cyproterone acetate</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">EE 35 mcg / cyproterone acetate 2 mg PO QD</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono" rowspan="2">4</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed" rowspan="2">適用經前與經期間發作或惡化、懷孕後發生惡化或多囊性卵巢症候群的女性患者，可使用抗雄性素 EE/cyproterone acetate 或是 EE/norgestrel 做為替代或輔助治療。保鉀利尿劑 spironolactone 有抗雄性素作用，可減輕疼痛和發炎，改善生活品質。</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Spironolactone</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">50 - 100 mg PO QD or 25 - 50 mg PO BID</td>
+                            </tr>
+                            <!-- 免疫抑制/調節劑 -->
+                            <tr class="border-t-2 border-slate-700/80">
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-bold text-white whitespace-nowrap" rowspan="5">免疫抑制/調節劑</td>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Metformin</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">500 mg PO BID</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono" rowspan="5">4</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed" rowspan="4">輔助療法之替代選項：Metformin 具抗發炎作用，可改善第二型糖尿病、代謝症候群、肥胖與多囊性卵巢症候群。Dapsone 具抗發炎與抗微生物作用，可合併 infliximab 或 adalimumab 輔助治療。抗發炎藥物 colchicine 可單用或併用四環黴素類，改善嚴重度和生活品質。</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Dapsone</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">25 - 200 mg PO QD</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Colchicine</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">colchicine 1 mg PO QD or colchicine 1 mg PO QD + doxycycline 100 mg PO QD or colchicine 0.5 mg PO BID + minocycline 100 mg PO QD</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Cyclosporine</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">2.0 - 3.5 mg/kg PO QD</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Systemic corticosteroids</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">prednisone 10 mg PO QD or 0.5 - 1.0 mg/kg PO QD for 3 - 4 days followed by gradual tapering (for acute flare rescue)</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed">急性發作或惡化，可考慮做為救援或輔助治療的替代選項。連續使用 3 至 4 天後，數週內逐步減量至停藥。</td>
+                            </tr>
+                            <!-- 生物製劑 -->
+                            <tr class="border-t-2 border-slate-700/80">
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-bold text-white whitespace-nowrap" rowspan="2">生物製劑</td>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Adalimumab</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">the 1st day 160 mg SC or the 1st &amp; 2nd days 80 mg SC, the 15th day 80 mg SC, the 29th day 40 mg SC QW</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono">2</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed">抗 TNF-α 全人類單株抗體，適用於全身性抗生素治療失敗後之中重度患者。</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Secukinumab</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">week 0 ~ 4 300 mg SC QW and then 300 mg QOW</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono">2</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed">選擇性中和 IL-17A 之全人類單株抗體，適用於全身性抗生素治療失敗後之中重度患者。</td>
+                            </tr>
+                            <!-- 其它生物製劑或小分子抑制劑 -->
+                            <tr class="border-t-2 border-slate-700/80">
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-bold text-white text-center align-middle leading-relaxed whitespace-nowrap" rowspan="4">其它生物製劑<br>或<br>小分子抑制劑</td>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Ustekinumab</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">week 0 &amp; 4 45 mg or 90 mg SC QW, and then Q12W</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono">3</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs text-slate-500 text-center align-middle">—</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Infliximab</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">week 0, 2 &amp; 6 5 mg/kg IV QW, and then Q8W</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono">3</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed">抗 TNF-α 單株抗體，當前述生物製劑治療失敗或耐受不佳時，可考慮使用正在進行臨床試驗藥物做為替代治療。</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 leading-relaxed shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Anakinra<br>Bimekizumab<br>Upadacitinib<br>Povorcitinib</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">尚未取得臺灣適應症</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono">2</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed">涵蓋 IL-1、IL-17 與 JAK 等機轉路徑之生物製劑或小分子抑制劑，列為前述生物製劑治療失效或耐受不佳時之替代選項。</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-slate-900 px-3.5 sm:px-6 py-3.5 sm:py-4 font-semibold text-emerald-300 leading-relaxed shadow-[4px_0_8px_-4px_rgba(0,0,0,0.5)]">Apremilast<br>Brodalumab</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 font-mono text-xs">尚未取得臺灣適應症</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-center align-middle font-mono">3</td>
+                                <td class="px-3.5 sm:px-6 py-3.5 sm:py-4 text-xs leading-relaxed">涵蓋 PDE-4 與 IL-17 機轉路徑之小分子藥物或生物製劑，列為前述生物製劑治療失效或耐受不佳時之替代選項。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 手術與光電處置 -->
+        <section id="tab-surgery" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-xl sm:text-2xl font-black text-white flex items-center">
+                    <i class="fa-solid fa-scalpel text-emerald-400 mr-3"></i> 外科手術處置與光電雷射指引
+                </h2>
+                <p class="text-slate-400 text-sm mt-1">依據病灶嚴重度評估組織保留性手術、全面性切除與光電雷射方案。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 手術項目 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-scissors text-emerald-400 mr-2"></i> 外科處置與手術評估（證據等級 4）</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li>• <strong class="text-white">病灶內類固醇注射</strong>：無明顯細菌感染之急性發炎病灶，可短期病灶內注射 triamcinolone 10 mg/mL 以緩解疼痛與腫脹。若有明顯細菌感染，禁止病灶內注射類固醇。</li>
+                        <li>• <strong class="text-white">切開與引流</strong>：適用張力高、急性劇痛膿瘍的減壓輔助治療，快速但暫時舒緩疼痛，術後復發率近 100%。</li>
+                        <li>• <strong class="text-white">除頂術與病灶切除</strong>：除頂術屬於組織保留手術，透過移除病灶（結節、膿瘍或竇道）頂部皮膚並清創肉芽組織，採二級癒合方式恢復（讓傷口自然癒合），適用復發型結節、膿瘍和竇道之輕中度患者。病灶切除，可用於治療侷限型單一病灶，復發率和恢復時間類似除頂術。</li>
+                        <li>• <strong class="text-white">全面切除</strong>：廣泛清除病灶及周邊受累組織，復發率較低，可能具有長期控制或治癒潛力，為中重度患者的核心術式。須嚴謹評估並慎選患者，因為可能增加術後併發症（例如感染、出血、疤痕攣縮等）風險。術前應使用抗生素或生物製劑，控制急性發炎。手術併用生物製劑，可提高治療反應並降低復發率。</li>
+                    </ul>
+                </div>
+
+                <!-- 光電雷射與禁忌 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center"><i class="fa-solid fa-bolt text-emerald-400 mr-2"></i> 光電雷射與禁忌警語（證據等級 4）</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li>• <strong class="text-white">CO2 雷射治療</strong>：透過切除或汽化功能，清除病灶，保留周邊正常組織，減少出血，加速癒合，適用於輕中度患者。</li>
+                        <li>• <strong class="text-white">除毛治療</strong>：輕中度患者，可選用長脈衝釹雅鉻雷射、長脈衝亞歷山大雷射（紫翠玉）或強力脈衝光治療，破壞毛囊。</li>
+                        <li class="bg-red-950/40 border border-red-900/60 p-3.5 rounded-xl">
+                            <span class="text-slate-200 text-sm"><strong class="text-red-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 微波止汗加熱治療</strong>：可使病況惡化，不建議使用。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-slate-900 border-t border-slate-800 mt-16 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-400 text-xs space-y-1.5">
+            <p>Hidradenitis Suppurativa ‧ 專為臨床醫師設計之化膿性汗腺炎臨床知識庫</p>
+            <p class="text-slate-400/90">本工具僅供醫療專業人員臨床決策參考，實際處方仍應依個別病患狀況與最新藥品仿單為準。</p>
+            <p class="text-slate-500">HidraSuppura v1.0.0 &copy; 2026 <a href="https://dredamame.github.io/" target="_blank" class="text-emerald-400 no-underline hover:text-emerald-300 transition-colors">Dr. Edamame</a>. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 臨床決策互動邏輯 -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // 桌面版導覽高亮同步
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-400', 'bg-emerald-950/50', 'border', 'border-emerald-800/50');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-300');
+                activeBtn.classList.add('text-emerald-400', 'bg-emerald-950/50', 'border', 'border-emerald-800/50');
+            }
+
+            // 手機版導覽高亮同步
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-400', 'bg-emerald-950/50', 'border', 'border-emerald-800/50');
+                btn.classList.add('text-slate-300');
+            });
+            const activeMobileBtn = document.getElementById('mobile-btn-' + tabId);
+            if (activeMobileBtn) {
+                activeMobileBtn.classList.remove('text-slate-300');
+                activeMobileBtn.classList.add('text-emerald-400', 'bg-emerald-950/50', 'border', 'border-emerald-800/50');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function resetProIHS4() {
+            document.getElementById('pro-nodules').value = 0;
+            document.getElementById('pro-abscesses').value = 0;
+            document.getElementById('pro-tunnels').value = 0;
+            calculateProIHS4();
+        }
+
+        function calculateProIHS4() {
+            const nodules = parseInt(document.getElementById('pro-nodules').value) || 0;
+            const abscesses = parseInt(document.getElementById('pro-abscesses').value) || 0;
+            const tunnels = parseInt(document.getElementById('pro-tunnels').value) || 0;
+
+            const score = (nodules * 1) + (abscesses * 2) + (tunnels * 4);
+            document.getElementById('pro-ihs4-score').innerText = score + ' 分';
+
+            let severityText = '';
+            let severityClass = '';
+
+            if (score <= 3) {
+                severityText = '輕微 (≤3分) - 建議局部或一線口服抗生素';
+                severityClass = 'bg-emerald-950 text-emerald-300 border-emerald-800';
+            } else if (score >= 4 && score <= 10) {
+                severityText = '中度 (4-10分) - 建議聯合抗生素或進階全身性治療';
+                severityClass = 'bg-amber-950 text-amber-300 border-amber-800';
+            } else {
+                severityText = '重度 (≥11分) - 建議生物製劑與全面性手術評估';
+                severityClass = 'bg-red-950 text-red-300 border-red-800';
+            }
+
+            const badge = document.getElementById('pro-ihs4-severity');
+            badge.innerText = severityText;
+            badge.className = 'text-sm font-bold mt-1.5 px-4 py-2 rounded-xl border block md:inline-block text-center ' + severityClass;
+        }
+
+        function resetHiSCR() {
+            document.getElementById('hiscr-base-n').value = 0;
+            document.getElementById('hiscr-base-a').value = 0;
+            document.getElementById('hiscr-base-f').value = 0;
+            document.getElementById('hiscr-curr-n').value = 0;
+            document.getElementById('hiscr-curr-a').value = 0;
+            document.getElementById('hiscr-curr-f').value = 0;
+            calculateHiSCR();
+        }
+
+        function updateCondBadge(elId, label, passed, detailText) {
+            const el = document.getElementById(elId);
+            if (passed === null) {
+                el.className = 'px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 flex items-center justify-between';
+                el.innerHTML = `<span>${label}</span><span class="font-mono">—</span>`;
+            } else if (passed) {
+                el.className = 'px-3 py-2 rounded-lg bg-emerald-950/60 border border-emerald-800/80 text-emerald-300 flex items-center justify-between';
+                el.innerHTML = `<span>${label}</span><span class="font-mono font-bold">✓ ${detailText}</span>`;
+            } else {
+                el.className = 'px-3 py-2 rounded-lg bg-red-950/50 border border-red-900/80 text-red-300 flex items-center justify-between';
+                el.innerHTML = `<span>${label}</span><span class="font-mono font-bold">✕ ${detailText}</span>`;
+            }
+        }
+
+        function calculateHiSCR() {
+            const baseN = parseInt(document.getElementById('hiscr-base-n').value) || 0;
+            const baseA = parseInt(document.getElementById('hiscr-base-a').value) || 0;
+            const baseF = parseInt(document.getElementById('hiscr-base-f').value) || 0;
+
+            const currN = parseInt(document.getElementById('hiscr-curr-n').value) || 0;
+            const currA = parseInt(document.getElementById('hiscr-curr-a').value) || 0;
+            const currF = parseInt(document.getElementById('hiscr-curr-f').value) || 0;
+
+            const baseAN = baseN + baseA;
+            const currAN = currN + currA;
+
+            document.getElementById('hiscr-base-an').innerText = `AN 總數：${baseAN}`;
+            document.getElementById('hiscr-curr-an').innerText = `AN 總數：${currAN}`;
+
+            const changeEl = document.getElementById('hiscr-an-change');
+            const badgeEl = document.getElementById('hiscr-status-badge');
+
+            if (baseAN === 0) {
+                changeEl.innerText = '請輸入基線病灶數';
+                changeEl.className = 'text-xl sm:text-2xl font-black text-slate-300 font-mono mt-1';
+                badgeEl.innerText = '等待輸入基線 AN 數值';
+                badgeEl.className = 'text-sm font-bold text-slate-300 mt-1.5 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 block md:inline-block text-center';
+                updateCondBadge('hiscr-cond-1', '① AN 減少 ≥ 50%', null, '');
+                updateCondBadge('hiscr-cond-2', '② 膿瘍數無增加', null, '');
+                updateCondBadge('hiscr-cond-3', '③ 引流瘻管無增加', null, '');
+                return;
+            }
+
+            const diffAN = currAN - baseAN;
+            const pctChange = ((diffAN / baseAN) * 100).toFixed(1);
+            const reductionPct = (((baseAN - currAN) / baseAN) * 100).toFixed(1);
+
+            if (diffAN < 0) {
+                changeEl.innerText = `減少 ${reductionPct}% (${baseAN} → ${currAN})`;
+                changeEl.className = 'text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1';
+            } else if (diffAN > 0) {
+                changeEl.innerText = `增加 ${pctChange}% (${baseAN} → ${currAN})`;
+                changeEl.className = 'text-xl sm:text-2xl font-black text-red-400 font-mono mt-1';
+            } else {
+                changeEl.innerText = `無變化 0.0% (${baseAN} → ${currAN})`;
+                changeEl.className = 'text-xl sm:text-2xl font-black text-amber-400 font-mono mt-1';
+            }
+
+            const cond1 = (baseAN - currAN) >= (baseAN * 0.5);
+            const cond2 = currA <= baseA;
+            const cond3 = currF <= baseF;
+
+            updateCondBadge('hiscr-cond-1', '① AN 減少 ≥ 50%', cond1, `${reductionPct}%`);
+            updateCondBadge('hiscr-cond-2', '② 膿瘍數無增加', cond2, `${baseA} → ${currA}`);
+            updateCondBadge('hiscr-cond-3', '③ 引流瘻管無增加', cond3, `${baseF} → ${currF}`);
+
+            const achieved = cond1 && cond2 && cond3;
+            const lowBaselineNote = baseAN < 3 ? '（註：基線 AN < 3）' : '';
+
+            if (achieved) {
+                badgeEl.innerText = `達成 HiSCR 臨床反應 (Responder)${lowBaselineNote}`;
+                badgeEl.className = 'text-sm font-bold text-emerald-300 mt-1.5 px-4 py-2 rounded-xl bg-emerald-950 border border-emerald-700 block md:inline-block text-center';
+            } else {
+                badgeEl.innerText = `未達成 HiSCR (Non-responder)${lowBaselineNote}`;
+                badgeEl.className = 'text-sm font-bold text-amber-300 mt-1.5 px-4 py-2 rounded-xl bg-amber-950/80 border border-amber-800 block md:inline-block text-center';
+            }
+        }
+    </script>
+</body>
+</html>
